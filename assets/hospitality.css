@@ -1,0 +1,73 @@
+/* Zema Hospitality — its own identity inside ZEMA: the app's dark room and champagne gold */
+.hz{--ground:#0d0c0a;--panel:#171511;--edge:rgba(217,186,120,.22)}
+.hz .kick{color:var(--gold)}
+.hz h2{font-size:clamp(32px,3.8vw,52px)}
+.hhero{padding-top:calc(76px + clamp(40px,7vw,96px));padding-bottom:clamp(48px,7vw,96px);background:radial-gradient(ellipse 80% 60% at 75% 30%,rgba(217,186,120,.14),transparent 70%),var(--ground);border-bottom:1px solid var(--edge)}
+.hhero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hhero h1{font-size:clamp(44px,5.6vw,80px);margin:16px 0 22px;max-width:12ch}
+.stage{position:relative;padding-bottom:12%}
+.stage .lap{width:100%;border:1px solid var(--edge);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.stage .ph{position:absolute;right:-2%;bottom:0;width:27%;border:6px solid #050505;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+@media(max-width:860px){.hhero .wrap{grid-template-columns:minmax(0,1fr)}.stage{margin-top:8px}}
+
+.roles-w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge)}
+.roles li{background:var(--bg);padding:22px}
+.roles b{display:block;font:300 26px/1.1 var(--serif);color:var(--gold);margin-bottom:6px}
+.roles span{color:var(--mut);font-size:15px}
+@media(max-width:860px){.roles-w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.roles{grid-template-columns:minmax(0,1fr)}}
+
+.feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--hair)}
+.feat:first-child{border-top:0;padding-top:0}
+.feat:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.feat:nth-child(even) .shot{order:2}
+.feat .shot img{width:100%;border:1px solid var(--edge);border-radius:8px}
+.feat h3{font-size:clamp(30px,3vw,42px);margin-bottom:14px}
+.feat p{color:var(--mut);max-width:44ch}
+@media(max-width:860px){.feat,.feat:nth-child(even){grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .shot{order:0}}
+
+.band-g{background:var(--panel);border-block:1px solid var(--edge)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.duo h2{margin:14px 0 18px}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;justify-self:end}
+.phones img{width:100%;border:6px solid #050505;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.phones img:last-child{transform:translateY(28px)}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}.phones{justify-self:stretch}}
+
+.more{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.more li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--ink);display:flex;gap:14px;align-items:baseline}
+.more li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+@media(max-width:640px){.more{grid-template-columns:minmax(0,1fr)}}
+
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.exr{border:1px solid var(--edge);background:var(--panel);padding:26px;display:flex;flex-direction:column;gap:18px}
+.exr h3{font-size:30px}
+.exr .t{color:var(--gold);font-size:14px;letter-spacing:.04em;margin:4px 0 10px}
+.exr p{color:var(--mut);font-size:15px}
+.note{margin-top:14px;font-size:13px;color:var(--faint)}
+@media(max-width:860px){.exs{grid-template-columns:minmax(0,1fr)}}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.steps li::before{content:counter(s);grid-row:span 2;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:300 20px/1 var(--serif)}
+.steps b{font:300 24px/1.2 var(--serif)}
+.steps span{color:var(--mut);font-size:15px}
+
+.cta-g{background:linear-gradient(180deg,var(--ground),#1a160f);border-top:1px solid var(--edge)}
+.cta-g h2{max-width:18ch}
+
+/* Hospitality's own header mark and the link back to Zema Production */
+.zh .mark.hm{font:300 26px/1 var(--serif);text-decoration:none;color:var(--gold);letter-spacing:.01em;white-space:nowrap}
+.zh .mark.hm b{font-weight:400;color:var(--ink)}
+.zh nav a.btn.sm{min-height:40px;padding:0 18px;color:var(--gold-ink);letter-spacing:.14em}
+.zh nav a.btn.sm:hover{color:var(--gold-ink)}
+.zm a.btn{font:400 14px/1 var(--sans)}
+.other{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--hair)}
+.oprod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:20px;text-decoration:none}
+.oprod img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(.2);transition:filter .4s}
+.oprod h2{font-size:clamp(34px,4vw,54px);margin-bottom:12px}
+.oprod p{color:var(--mut);max-width:42ch}
+.oprod .go{display:inline-flex;gap:10px;margin-top:22px;font:400 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.oprod:hover img{filter:none}
+@media(max-width:760px){.oprod{grid-template-columns:minmax(0,1fr)}}
