@@ -327,6 +327,7 @@ def hospitality():
             'Themes in each restaurant’s own colours', 'Staff sign in with their own PIN', 'Reservations and table holds', 'Stock and items running low',
             'Split bills by person or by item', 'Works as an app on iPhone and iPad', 'Set up for you by our team']
     mlist = ''.join(f'<li>{m}</li>' for m in more)
+    themes = ''.join(f'<figure><img src="{up}img/zema/theme-{k}.jpg" alt="Zema Kitchen guest menu in the {n} theme" loading="lazy" decoding="async"><figcaption>{n}</figcaption></figure>' for k, n in [('habesha', 'Habesha Gold'), ('coffee', 'Coffee Ceremony'), ('emerald', 'Emerald'), ('ivory', 'Ivory')])
     ex = ''.join(f'''<article class="exr rise">{logo_svg(k, n)}<div><h3>{n}</h3><p class="t">{t}</p><p>{p}</p></div></article>''' for n, t, p, k in EXAMPLES)
     body = f'''
 <main class="hz">
@@ -355,10 +356,9 @@ def hospitality():
 </div></section>
 
 <section class="sec" id="restaurants"><div class="wrap">
-<div class="rise"><p class="kick">Restaurants</p><h2>One system, many restaurants, each with its own look</h2>
-<p class="lead" style="margin-top:16px">Every restaurant gets its own menu, floor plan, colours and team. The brands below are examples created to show how different restaurants can look on Zema Hospitality.</p></div>
-<div class="exs">{ex}</div>
-<p class="note">Example brands for illustration, not current clients.</p>
+<div class="rise"><p class="kick">Your restaurant, your look</p><h2>Every restaurant gets its own menu, colours and team</h2>
+<p class="lead" style="margin-top:16px">Here is Zema Kitchen, our demo restaurant, in four of the themes a restaurant can choose from. Your menu, photos and floor plan are set up just for you.</p></div>
+<div class="themes rise">{themes}</div>
 </div></section>
 
 <section class="sec tight" id="start"><div class="wrap duo">
