@@ -263,7 +263,7 @@ def commercial():
 
 
 def hosp_header(up):
-    nav = (f'<a href="#features">What it does</a><a href="#restaurants">Restaurants</a><a href="#start">Getting started</a>'
+    nav = (f'<a href="#how">How it works</a><a href="#owner">For owners</a><a href="#profit">Profit</a>'
            f'<a href="{up}" title="Wedding and event photography and film">Zema Production</a>')
     return f'''
 <header class="zh"><div class="wrap">
@@ -313,41 +313,89 @@ def logo_svg(kind, name):
 def hospitality():
     up = '../'
     css = f'<link rel="stylesheet" href="{up}assets/hospitality.css?v={VER}">\n'
-    feats = [
-        ('app-floor.jpg', 'Every table, live', 'The floor plan shows who is seated, who is waiting for food and who wants the bill, on every phone and iPad in the room.'),
-        ('app-kitchen.jpg', 'A calm kitchen', 'Orders arrive on the kitchen display the moment they are taken, with notes, timers and a tap to mark them ready.'),
-        ('app-profit.jpg', 'Know what you really make', 'Sales, the cost of every dish and your running costs in one place, so the owner sees real profit for today, this week or this year.'),
+    I = lambda n: f'{up}img/zema/{n}'
+    def phone(n, alt): return f'<div class="dev phone"><img src="{I(n)}" alt="{html.escape(alt)}" loading="lazy" decoding="async"></div>'
+    def tab(n, alt): return f'<div class="dev tablet"><img src="{I(n)}" alt="{html.escape(alt)}" loading="lazy" decoding="async"></div>'
+    steps = [
+        ('Guest', 'The guest scans the QR code on the table',
+         'The menu opens on their own phone, with no app to download. Large food photos, the story behind each dish and a switch between English, Amharic and Tigrinya. From the same page they can call the waiter, send an order for the waiter to approve, or ask for the bill.',
+         phone('app-guest-menu.jpg', 'The guest menu on a phone after scanning the table QR code')),
+        ('Waiter', 'The waiter takes the order at the table',
+         'On their phone the waiter taps the table, picks the dishes, adds notes like “no onions” and presses Send. No paper, no walking to the kitchen.',
+         phone('app-order.jpg', 'A waiter taking an order for a table on a phone')),
+        ('Kitchen', 'The order lands on the kitchen screen instantly',
+         'The kitchen sees every ticket the moment it is sent, with the table, the notes and a timer. Chefs tap Start, then Ready, so everyone knows where each order is.',
+         tab('app-kitchen-ipad.jpg', 'The kitchen display on an iPad with tickets in progress')),
+        ('Waiter', 'The waiter is told the food is ready',
+         'The waiter’s phone shows which of their tables have food ready to serve and which guests are asking for the bill, so nothing waits on the pass.',
+         phone('app-waiter.jpg', 'The waiter’s shift view showing food ready to serve')),
+        ('Cashier', 'The bill is paid at the table or the till',
+         'Card, cash or Apple Pay. Split the bill equally, by person or by item, add a discount or service charge, and the table is freed for the next guests.',
+         tab('app-bills.jpg', 'Open bills and payments on an iPad')),
+        ('Guest', 'The guest takes the receipt home on their phone',
+         'Instead of paper, the waiter shows a QR code. The guest scans it and keeps a private copy of the receipt for 90 days, ready to save as a PDF or share.',
+         '<div class="pair">' + phone('app-receipt-qr.jpg', 'The receipt QR code shown by the waiter') + phone('app-receipt.jpg', 'The digital receipt on the guest’s phone') + '</div>'),
     ]
-    frows = ''.join(f'''<article class="feat rise"><div class="shot"><img src="{up}img/zema/{s}" alt="{html.escape(t)} in Zema Hospitality" loading="lazy" decoding="async"></div><div><h3>{t}</h3><p>{p}</p></div></article>''' for s, t, p in feats)
-    roles = [('Owner', 'Sales, profit, staff, menu prices and reports from anywhere.'), ('Manager', 'Runs the floor, reservations, stock and the team on shift.'),
-             ('Waiters', 'Take orders at the table, split bills and get told when food is ready.'), ('Kitchen', 'A clear screen of tickets in the order they need cooking.'),
-             ('Cashier', 'Card, cash and Apple Pay, refunds and every payment of the day.'), ('Guests', 'Menu on their phone in three languages, and a digital receipt.')]
+    flow = ''.join(
+        f'<li class="step rise"><div class="txt"><span class="num">{i + 1}</span><p class="who">{w}</p><h3>{t}</h3><p>{d}</p></div><div class="pic">{pic}</div></li>'
+        for i, (w, t, d, pic) in enumerate(steps))
+    notes = [('Payment taken', '£88.31 · Table 4 · Card', 'now'), ('New guest order', 'Table 7 is waiting for approval', '2 min ago'),
+             ('Bill requested', 'Table 12 asked for the bill', '5 min ago'), ('Stock running low', 'Injera · 6 left', '18 min ago'),
+             ('New booking', 'Saturday 19:30 · 6 guests', '1 h ago')]
+    ntf = ''.join(f'<div class="ntf"><span class="ap">Z</span><div><b>Zema Kitchen <small>{w}</small></b><strong>{t}</strong><span>{d}</span></div></div>' for t, d, w in notes)
+    roles = [('Owner', 'Sales, profit, staff, menu and prices, live from anywhere.'), ('Manager', 'Runs the floor, reservations, stock and the team on shift.'),
+             ('Waiters', 'Take orders, split bills and get told when food is ready.'), ('Kitchen', 'A clear screen of tickets in the order they need cooking.'),
+             ('Cashier', 'Card, cash and Apple Pay, refunds and the day’s payments.'), ('Guests', 'The menu on their phone in three languages, and a digital receipt.')]
     rlist = ''.join(f'<li><b>{r}</b><span>{d}</span></li>' for r, d in roles)
-    more = ['Guest menu in English, Amharic and Tigrinya', 'Digital receipts by QR code, kept for 90 days', 'Large food photos and the story behind each dish',
-            'Themes in each restaurant’s own colours', 'Staff sign in with their own PIN', 'Reservations and table holds', 'Stock and items running low',
-            'Split bills by person or by item', 'Works as an app on iPhone and iPad', 'Set up for you by our team']
+    more = ['Reservations and table holds', 'Stock and items running low', 'Staff sign in with their own PIN', 'Walk-outs and comped items recorded',
+            'Reports by day, week, month and year', 'Best-selling dishes and top waiters', 'Works as an app on iPhone and iPad', 'Set up for you by our team']
     mlist = ''.join(f'<li>{m}</li>' for m in more)
-    themes = ''.join(f'<figure><img src="{up}img/zema/theme-{k}.jpg" alt="Zema Kitchen guest menu in the {n} theme" loading="lazy" decoding="async"><figcaption>{n}</figcaption></figure>' for k, n in [('habesha', 'Habesha Gold'), ('coffee', 'Coffee Ceremony'), ('emerald', 'Emerald'), ('ivory', 'Ivory')])
-    ex = ''.join(f'''<article class="exr rise">{logo_svg(k, n)}<div><h3>{n}</h3><p class="t">{t}</p><p>{p}</p></div></article>''' for n, t, p, k in EXAMPLES)
-    body = f'''
+    themes = ''.join(f'<figure><img src="{I("theme-" + k + ".jpg")}" alt="Zema Kitchen guest menu in the {n} theme" loading="lazy" decoding="async"><figcaption>{n}</figcaption></figure>'
+                     for k, n in [('habesha', 'Habesha Gold'), ('coffee', 'Coffee Ceremony'), ('emerald', 'Emerald'), ('ivory', 'Ivory')])
+    body = f"""
 <main class="hz">
 <section class="hhero"><div class="wrap">
 <div class="copy"><p class="kick">Zema Hospitality</p><h1>The operating system for restaurants</h1>
-<p class="lead">Owner, manager, waiters, kitchen, cashier and guests, connected in one system that runs on the phones and iPads you already have.</p>
-<div class="acts"><a class="btn gold" href="{WA_HOSP}" target="_blank" rel="noopener">Get in touch on WhatsApp</a><a class="btn" href="#features">See what it does</a></div></div>
-<div class="stage"><img class="lap" src="{up}img/zema/app-dashboard.jpg" alt="The Zema Hospitality owner dashboard on a laptop" fetchpriority="high" decoding="async"><img class="ph" src="{up}img/zema/app-guest-menu.jpg" alt="The guest menu on a phone" decoding="async"></div>
+<p class="lead">From the moment a guest scans the menu to the moment they pay, every phone and iPad in your restaurant works together, and you can watch it all live.</p>
+<div class="acts"><a class="btn gold" href="{WA_HOSP}" target="_blank" rel="noopener">Get in touch on WhatsApp</a><a class="btn" href="#how">See how it works</a></div></div>
+<div class="stage"><img class="lap" src="{I('app-dashboard.jpg')}" alt="The Zema Hospitality owner dashboard" fetchpriority="high" decoding="async"><img class="ph" src="{I('app-guest-menu.jpg')}" alt="The guest menu on a phone" decoding="async"></div>
+</div></section>
+
+<nav class="jump" aria-label="On this page"><div class="wrap"><a href="#how">How it works</a><a href="#owner">For the owner</a><a href="#menu">Live menu</a><a href="#profit">Profit</a><a href="#restaurants">Your look</a><a href="#start">Getting started</a></div></nav>
+
+<section class="sec" id="how"><div class="wrap">
+<div class="rise head"><p class="kick">How it works</p><h2>From the table to the kitchen and back, in six steps</h2>
+<p class="lead">Follow one table at Zema Kitchen, our demo restaurant, from the first scan to the final receipt.</p></div>
+<ol class="flow">{flow}</ol>
+</div></section>
+
+<section class="sec band-g" id="owner"><div class="wrap duo">
+<div class="rise"><p class="kick">For the owner</p><h2>Watch your restaurant live, wherever you are</h2>
+<p class="lead">The dashboard shows today’s sales, open tables, what the kitchen is cooking and which guests are waiting, updating every few seconds. On the floor plan you see who is seated, eating or asking for the bill at every table.</p>
+<p class="lead" style="margin-top:14px">Choose the notifications you want on your phone. Turn on <b class="g">every payment</b> and you see the money come in as it happens, even when you are not there.</p></div>
+<div class="live rise"><img class="dash" src="{I('app-floor.jpg')}" alt="The live floor plan with every table’s status" loading="lazy" decoding="async"><div class="ntfs" aria-label="Example notifications on the owner’s phone">{ntf}</div></div>
+</div></section>
+
+<section class="sec" id="menu"><div class="wrap duo rev">
+<div class="rise"><p class="kick">Live menu</p><h2>Change the menu in seconds</h2>
+<ul class="ticks"><li><b>Sold out?</b> Tap the dish to Sold out and it disappears from every waiter’s phone and the guest menu at once.</li><li><b>New price?</b> Change it once and the order screen, the till and the guest menu all update.</li><li><b>Happy hour or late-night prices</b> switch on and off by themselves at the times you set.</li><li><b>Hide a dish</b> for the season and bring it back with one tap.</li></ul></div>
+<div class="rise">{tab('app-menu.jpg', 'The menu screen where dishes are switched between Available, Sold out and Hidden')}</div>
+</div></section>
+
+<section class="sec band-g" id="profit"><div class="wrap">
+<div class="rise head"><p class="kick">Costs, profit and daily income</p><h2>Know what you really make, every day</h2>
+<p class="lead">Add what each dish costs you and your running costs once. Zema Hospitality does the sums for today, the last seven days, the month and the year.</p></div>
+<div class="sum rise" aria-label="How profit is worked out"><div><b>Sales</b><span>every payment, live</span></div><i>−</i><div><b>Food &amp; drink cost</b><span>what each dish costs you</span></div><i>−</i><div><b>Running costs</b><span>rent, wages, bills</span></div><i>=</i><div class="res"><b>Profit</b><span>today, week, month, year</span></div></div>
+<div class="duo" style="margin-top:44px">
+<div class="rise">{tab('app-profit.jpg', 'Costs and profit, with the most profitable dishes')}</div>
+<ul class="ticks rise"><li><b>Daily income</b> on the dashboard, compared with the same day last week.</li><li><b>Most profitable dishes</b>, not just the best sellers, so you know what to push.</li><li><b>Running costs</b> by type, shared out per day, so a quiet Tuesday and a busy Saturday are both honest.</li><li><b>Reports</b> by hour, day, month and year, plus covers, average spend and each waiter’s sales.</li></ul>
+</div>
+<p class="note">Figures shown are sample data from the demo restaurant.</p>
 </div></section>
 
 <section class="sec tight"><div class="wrap roles-w">
 <div class="rise"><p class="kick">One system, every role</p><h2>Everyone sees exactly what they need</h2></div>
 <ul class="roles rise">{rlist}</ul>
-</div></section>
-
-<section class="sec" id="features"><div class="wrap">{frows}</div></section>
-
-<section class="sec tight band-g"><div class="wrap duo">
-<div class="rise"><p class="kick">Paperless receipts</p><h2>The receipt goes home on the guest’s phone</h2><p class="lead">When the bill is paid, the waiter shows a QR code. The guest scans it and keeps a private copy of their receipt, ready to save or share, for 90 days.</p></div>
-<div class="phones rise"><img src="{up}img/zema/app-waiter.jpg" alt="The waiter’s view of the shift" loading="lazy" decoding="async"><img src="{up}img/zema/app-receipt.jpg" alt="A digital receipt on a guest’s phone" loading="lazy" decoding="async"></div>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
@@ -363,18 +411,18 @@ def hospitality():
 
 <section class="sec tight" id="start"><div class="wrap duo">
 <div class="rise"><p class="kick">Getting started</p><h2>We set it up with you</h2></div>
-<ol class="steps rise"><li><b>A short visit or call</b><span>We look at your menu, your room and how your team works.</span></li><li><b>We build your restaurant</b><span>Menu with photos and three languages, your floor plan, your colours and your staff.</span></li><li><b>You open on the system</b><span>Your team signs in on their own phones and iPads. One simple monthly subscription.</span></li></ol>
+<ol class="steps rise"><li><b>A short visit or call</b><span>We look at your menu, your room and how your team works.</span></li><li><b>We build your restaurant</b><span>Menu with photos and three languages, your floor plan, your colours, your staff and QR codes for your tables.</span></li><li><b>You open on the system</b><span>Your team signs in on their own phones and iPads. One simple monthly subscription.</span></li></ol>
 </div></section>
 
 <section class="sec cta-g"><div class="wrap">
 <div class="rise"><h2>See it running in your restaurant</h2><p class="lead" style="margin-top:14px">Message us on WhatsApp and we’ll arrange a demo at a time that suits you.</p>
 <div class="acts"><a class="btn gold" href="{WA_HOSP}" target="_blank" rel="noopener">Get in touch on WhatsApp</a><a class="btn" href="{APP}" target="_blank" rel="noopener">Restaurant sign-in</a></div></div>
 </div></section>
-</main>'''
+</main>"""
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zema Hospitality", "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web, iOS, iPadOS", "url": SITE + "/hospitality/", "publisher": {"@type": "Organization", "name": "Zema Production"}}
     return head(up, 'Zema Hospitality · The operating system for restaurants',
-                'Zema Hospitality connects owner, manager, waiters, kitchen, cashier and guests in one restaurant system: live floor plan, kitchen display, guest menu in three languages, digital receipts and real profit.',
+                'See how Zema Hospitality works: guests scan the QR menu, waiters send orders to the kitchen, bills are paid and receipts go to the guest’s phone, while the owner watches sales, payments and profit live.',
                 '/hospitality/', image='img/zema/app-dashboard.jpg', extra_css=css, ld=ld) + hosp_header(up) + body + hosp_footer(up)
 
 # ---------------------------------------------------------------- about ZEMA
